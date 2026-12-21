@@ -162,9 +162,6 @@ class TestDivision:
         assert result == expected
 
 
-
-
-
 class TestSubtractionMore:
     """More tests for the subtract method."""
 
@@ -300,7 +297,7 @@ OPERATIONS = ["add", "subtract", "multiply", "divide"]
 
 
 class TestInvalidInput:
-    """Values outside [-1,000,000, 1,000,000] must raise InvalidInputException."""
+    """Values outside [-1,000,000, 1,000,000] must raise an exception."""
 
     @pytest.mark.parametrize("operation", OPERATIONS)
     def test_first_argument_too_large(self, operation):
@@ -350,7 +347,8 @@ class TestInvalidInput:
         # Act & Assert
         with pytest.raises(
             InvalidInputException,
-            match=r"^Input 1000001 is outside the valid range \[-1000000, 1000000\]$",
+            match=(r"^Input 1000001 is outside the valid range "
+                   r"\[-1000000, 1000000\]$"),
         ):
             calc.add(1000001, 0)
 

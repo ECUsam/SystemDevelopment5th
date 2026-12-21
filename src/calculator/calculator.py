@@ -16,11 +16,12 @@ class Calculator:
     """Calculator class providing basic arithmetic operations."""
 
     def _validate(self, *values):
-        """Raise InvalidInputException if any value is outside the valid range."""
+        """Raise InvalidInputException if a value is outside the range."""
         for value in values:
             if value < MIN_VALUE or value > MAX_VALUE:
                 raise InvalidInputException(
-                    f"Input {value} is outside the valid range [{MIN_VALUE}, {MAX_VALUE}]"
+                    f"Input {value} is outside the valid range "
+                    f"[{MIN_VALUE}, {MAX_VALUE}]"
                 )
 
     def add(self, a, b):
@@ -89,8 +90,3 @@ class Calculator:
         if b == 0:
             raise ValueError("Cannot divide by zero")
         return a / b
-
-
-
-
-
